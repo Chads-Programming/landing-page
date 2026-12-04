@@ -1,10 +1,10 @@
 export default [
   {
-    name: 'Rizomma',
-    url: 'https://rizomma.site/',
+    name: 'MarchuDev',
+    url: 'https://marcialfantini-portafolio.vercel.app/',
   },
   {
-    name: 'React universal labs',
+    name: 'React Universal Labs',
     url: 'https://github.com/react-universal',
   },
   {
