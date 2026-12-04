@@ -5,7 +5,7 @@ export const Sponsorsection = () => {
   return (
     <section className="relative bg-black">
       <AnimateInView>
-        <div className="mx-auto flex max-w-[1200px] flex-col items-center gap-6 px-6 py-16 text-center md:flex-row md:justify-between md:gap-10 md:text-left">
+        <div className="mx-auto flex max-w-300 flex-col items-center gap-6 px-6 py-16 text-center md:flex-row md:justify-between md:gap-10 md:text-left">
           <div className="flex flex-col gap-1.5">
             <span className="font-mono text-sm text-green-400">
               {'// sponsors'}
