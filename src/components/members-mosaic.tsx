@@ -1,16 +1,9 @@
 import DriftWall from '@/components/ui/drift-wall'
 import { filterOnlyGigachadMembers } from '@/server/discord/filters'
 import { getServerMembers } from '@/server/discord/get-server-members'
-import { getMemberAvatarUrl } from '@/server/discord/helpers'
-import type { DiscordMember } from '@/server/discord/types'
+import { getMemberAvatarUrl, getMemberName } from '@/server/discord/helpers'
 
 const MAX_LIMIT = 200
-
-const getMemberName = (member: DiscordMember) =>
-  member.nick || member.user.global_name || member.user.username
-
-const toTileImage = (url: string) =>
-  url.startsWith('http') ? `${url}?size=256` : url
 
 export const MembersMosaic = async () => {
   const members = await getServerMembers({ limit: MAX_LIMIT }).then(
@@ -18,7 +11,7 @@ export const MembersMosaic = async () => {
   )
 
   const items = members.map((member) => ({
-    image: toTileImage(getMemberAvatarUrl(member)),
+    image: getMemberAvatarUrl(member, 256),
     title: getMemberName(member),
   }))
 
