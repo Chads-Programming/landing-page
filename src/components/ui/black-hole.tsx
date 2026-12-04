@@ -20,7 +20,7 @@ interface BlackHoleProps {
   lensing?: number
   /** Brightness of the thin photon ring at the edge of the hole. */
   ringIntensity?: number
-  /** How much the light reacts to the cursor, 0 to disable. */
+  /** How strongly the smoke strands twist around the cursor, 0 to disable. */
   cursorInfluence?: number
   maxDevicePixelRatio?: number
   className?: string
@@ -40,6 +40,7 @@ uniform vec2 uCenter;
 uniform float uRadius;
 uniform float uTime;
 uniform vec2 uMouse;
+uniform float uMouseActive;
 uniform vec3 uCore;
 uniform vec3 uEdge;
 uniform float uIntensity;
@@ -79,12 +80,12 @@ float fbm(vec2 p) {
 
 // Smoky band of light lying roughly along the x axis.
 float smokeBand(vec2 s, float t) {
-  float tilt = 0.12 * sin(t * 0.15) + uMouse.x * 0.12;
+  float tilt = 0.12 * sin(t * 0.15);
   float cs = cos(tilt);
   float sn = sin(tilt);
   s = mat2(cs, -sn, sn, cs) * s;
 
-  float y0 = 0.3 * sin(t * 0.21) + uMouse.y * 0.35;
+  float y0 = 0.3 * sin(t * 0.21);
   float flow = sign(s.y - y0 + 0.001);
   float n = fbm(vec2(s.x * 0.35 - t * 0.25 * flow, (s.y - y0) * 1.2 + t * 0.05));
   float detail = fbm(vec2(s.x * 0.8 + t * 0.4, (s.y - y0) * 3.0 - t * 0.1));
@@ -110,9 +111,17 @@ void main() {
   vec2 p = (gl_FragCoord.xy - uCenter) / uRadius;
   float r = max(length(p), 1e-3);
 
+  // Cursor: twist the smoke strands locally around the pointer. Only the light
+  // is distorted; the hole and its ring stay put.
+  vec2 toMouse = p - uMouse;
+  float swirl = exp(-dot(toMouse, toMouse) / 0.45) * uMouseActive;
+  float ang = swirl * 1.1;
+  vec2 pw = uMouse + mat2(cos(ang), -sin(ang), sin(ang), cos(ang)) * toMouse;
+  float rw = max(length(pw), 1e-3);
+
   // Gravitational lensing: sample the source closer to the hole, so the band
   // that passes behind it is bent up and over into an arc.
-  vec2 s = p - (p / r) * (uLensing / r);
+  vec2 s = pw - (pw / rw) * (uLensing / rw);
   float magnification = 1.0 + 0.25 * uLensing / (r * r);
 
   float light = smokeBand(s, uTime) * magnification * uIntensity;
@@ -138,6 +147,7 @@ const UNIFORMS = [
   'uRadius',
   'uTime',
   'uMouse',
+  'uMouseActive',
   'uCore',
   'uEdge',
   'uIntensity',
@@ -260,7 +270,15 @@ const BlackHole = ({
     let visible = true
     let time = 12
     let last = performance.now()
-    const mouse = { x: 0, y: 0, tx: 0, ty: 0 }
+    // Pointer in client px; `x`/`y` are the smoothed position in hole radii.
+    const mouse = {
+      clientX: 0,
+      clientY: 0,
+      inside: false,
+      x: 0,
+      y: 0,
+      active: 0,
+    }
 
     const resize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, maxDevicePixelRatio)
@@ -284,19 +302,30 @@ const BlackHole = ({
         ? anchor.width / 2
         : Math.min(box.width, box.height) / 6
 
-      mouse.x += (mouse.tx - mouse.x) * 0.05
-      mouse.y += (mouse.ty - mouse.y) * 0.05
+      const inside =
+        mouse.inside &&
+        mouse.clientX >= box.left &&
+        mouse.clientX <= box.right &&
+        mouse.clientY >= box.top &&
+        mouse.clientY <= box.bottom
+      const tx = (mouse.clientX - box.left - cx) / radius
+      const ty = -(mouse.clientY - box.top - cy) / radius
+      // Jump to the pointer when it re-enters, so strands don't sweep across.
+      if (mouse.active < 0.01 && inside) {
+        mouse.x = tx
+        mouse.y = ty
+      }
+      mouse.x += (tx - mouse.x) * 0.08
+      mouse.y += (ty - mouse.y) * 0.08
+      mouse.active += ((inside ? 1 : 0) - mouse.active) * 0.05
 
       // biome-ignore lint/correctness/useHookAtTopLevel: WebGL call, not a React hook
       gl.useProgram(program)
       gl.uniform2f(uniforms.uCenter, cx * dpr, (box.height - cy) * dpr)
       gl.uniform1f(uniforms.uRadius, Math.max(1, radius * dpr))
       gl.uniform1f(uniforms.uTime, time)
-      gl.uniform2f(
-        uniforms.uMouse,
-        mouse.x * s.cursorInfluence,
-        mouse.y * s.cursorInfluence,
-      )
+      gl.uniform2f(uniforms.uMouse, mouse.x, mouse.y)
+      gl.uniform1f(uniforms.uMouseActive, mouse.active * s.cursorInfluence)
       gl.uniform3fv(uniforms.uCore, hexToRgb(s.coreColor))
       gl.uniform3fv(uniforms.uEdge, hexToRgb(s.edgeColor))
       gl.uniform1f(uniforms.uIntensity, s.intensity)
@@ -321,9 +350,12 @@ const BlackHole = ({
     }
 
     const onPointerMove = (event: PointerEvent) => {
-      const box = container.getBoundingClientRect()
-      mouse.tx = ((event.clientX - box.left) / box.width - 0.5) * 2
-      mouse.ty = -((event.clientY - box.top) / box.height - 0.5) * 2
+      mouse.clientX = event.clientX
+      mouse.clientY = event.clientY
+      mouse.inside = event.pointerType === 'mouse'
+    }
+    const onPointerOut = (event: PointerEvent) => {
+      if (!event.relatedTarget) mouse.inside = false
     }
 
     resize()
@@ -342,6 +374,7 @@ const BlackHole = ({
     intersection.observe(container)
 
     window.addEventListener('pointermove', onPointerMove, { passive: true })
+    document.addEventListener('pointerout', onPointerOut)
     start()
 
     return () => {
@@ -349,6 +382,7 @@ const BlackHole = ({
       resizeObserver.disconnect()
       intersection.disconnect()
       window.removeEventListener('pointermove', onPointerMove)
+      document.removeEventListener('pointerout', onPointerOut)
       gl.deleteBuffer(buffer)
       gl.deleteProgram(program)
     }

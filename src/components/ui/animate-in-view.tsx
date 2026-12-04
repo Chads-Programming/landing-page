@@ -43,7 +43,9 @@ export function AnimateInView({
         ease: 'power3.out',
         scrollTrigger: {
           trigger: el,
-          start: 'top 90%',
+          // clamp() keeps elements near the end of the page reachable on tall
+          // screens, where the page can't scroll far enough to hit 90%.
+          start: 'clamp(top 90%)',
           once: true,
         },
       })
