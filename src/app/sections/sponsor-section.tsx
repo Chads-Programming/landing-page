@@ -1,42 +1,35 @@
-import Image from 'next/image'
-import Link from 'next/link'
 import { AnimateInView } from '@/components/ui/animate-in-view'
-import { SectionHeading } from '@/components/ui/section-heading'
 import sponsors from '@/sponsors'
 
 export const Sponsorsection = () => {
   return (
-    <section className="py-20 relative border-t border-zinc-800">
-      <div className="absolute inset-0 bg-background" />
-      <div className="container px-4 mx-auto relative z-20">
-        <AnimateInView>
-          <SectionHeading
-            title="Our Sponsors"
-            subtitle="Companies that support our community"
-          />
-        </AnimateInView>
-
-        <div className="flex flex-wrap gap-9 items-center justify-center">
-          {sponsors.map((sponsor, i) => (
-            <AnimateInView key={sponsor.name} delay={i * 0.1}>
-              <Link href={sponsor.url} target="_blank">
-                <div className="w-full h-14 rounded-lg flex items-center justify-center p-4 transition-all group">
-                  <Image
-                    src={sponsor.imageUrl}
-                    alt={sponsor.name}
-                    width={64}
-                    height={65}
-                    className="opacity-50 rounded-full group-hover:grayscale-0 group-hover:opacity-100 transition-opacity grayscale bg-white"
-                  />
-                  <span className="text-pretty ml-2 text-mono font-semibold text-white">
-                    {sponsor.name}
-                  </span>
-                </div>
-              </Link>
-            </AnimateInView>
-          ))}
+    <section className="relative bg-black">
+      <AnimateInView>
+        <div className="mx-auto flex max-w-[1200px] flex-col items-center gap-6 px-6 py-16 text-center md:flex-row md:justify-between md:gap-10 md:text-left">
+          <div className="flex flex-col gap-1.5">
+            <span className="font-mono text-sm text-green-400">
+              {'// sponsors'}
+            </span>
+            <span className="text-base text-zinc-500">
+              Companies that support our community
+            </span>
+          </div>
+          <ul className="m-0 flex list-none flex-wrap items-center justify-center gap-x-10 gap-y-3 p-0">
+            {sponsors.map((sponsor) => (
+              <li key={sponsor.name}>
+                <a
+                  href={sponsor.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-lg font-bold tracking-tight text-zinc-400 transition-colors hover:text-zinc-50"
+                >
+                  {sponsor.name}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
-      </div>
+      </AnimateInView>
     </section>
   )
 }

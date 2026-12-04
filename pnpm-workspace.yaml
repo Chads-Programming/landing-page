@@ -1,6 +1,6 @@
 packages:
-  - '.'
+  - "."
 
 allowBuilds:
-  '@biomejs/biome': true
+  "@biomejs/biome": true
   sharp: true

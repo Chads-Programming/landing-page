@@ -5,3 +5,6 @@ export const ULTRA_CHAD_ROLE = '1318814719645188119'
 export const GUILD_ID = '1242262189985763468'
 export const DISCORD_BASE_IMAGE_URL = 'https://cdn.discordapp.com'
 export const HALL_OF_FAME_CHANNEL_ROLE_ID = '1426413292519297095'
+export const DISCORD_INVITE_URL = 'https://discord.gg/FSKeeDhMNN'
+export const GITHUB_ORG_URL = `https://github.com/${GITHUB_ORG_NAME}`
+export const YOUTUBE_URL = 'https://www.youtube.com/@ChadsProgramming'

@@ -1,70 +1,82 @@
-'use server'
-
-import Image from 'next/image'
+import { MemberAvatar } from '@/components/member-avatar'
 import { AnimateInView } from '@/components/ui/animate-in-view'
-import { AnimatedHeading } from '@/components/ui/animated-heading'
+import BorderGlow from '@/components/ui/border-glow'
 import { filterHallOfFameMembers } from '@/server/discord/filters'
 import { getServerMembers } from '@/server/discord/get-server-members'
-import { getMemberAvatarUrl } from '@/server/discord/helpers'
-import type { DiscordUser } from '@/server/discord/types'
+import { getMemberAvatarUrl, getMemberName } from '@/server/discord/helpers'
 
 const MAX_LIMIT = 500
-
-const alphabeticalSort = (
-  a: { user: DiscordUser },
-  b: { user: DiscordUser },
-) => {
-  return a.user.username.localeCompare(b.user.global_name || b.user.username)
-}
 
 export const ColaboratorsSection = async () => {
   const members = await getServerMembers({ limit: MAX_LIMIT })
     .then(filterHallOfFameMembers)
-    .then((members) => members.sort(alphabeticalSort))
+    .then((members) =>
+      members
+        .map((member) => ({
+          id: member.user.id,
+          name: getMemberName(member),
+          avatar: getMemberAvatarUrl(member, 256),
+        }))
+        .sort((a, b) =>
+          a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }),
+        ),
+    )
 
   return (
-    <section className="py-20 relative overflow-hidden">
-      <div className="absolute inset-0 bg-background" />
-      <div className="container px-4 mx-auto relative z-20">
-        <AnimatedHeading
-          title="Notable Members"
-          subtitle="Meet our distinguished members who have made significant contributions to our community"
-        />
+    <section className="relative bg-black">
+      <div className="mx-auto max-w-[1200px] px-6 py-24">
+        <AnimateInView>
+          <div className="mx-auto mb-14 flex max-w-[640px] flex-col items-center gap-4 text-center">
+            <span className="font-mono text-sm text-green-400">
+              {`// ${members.length} members in the Hall of Fame`}
+            </span>
+            <h2 className="m-0 text-[clamp(32px,4.5vw,52px)] leading-[1.02] font-bold tracking-[-2px] text-zinc-50 uppercase">
+              The people who <span className="text-grad">keep it running</span>
+            </h2>
+            <p className="m-0 text-lg leading-relaxed text-zinc-400">
+              Meet our distinguished members who have made significant
+              contributions to our community.
+            </p>
+          </div>
+        </AnimateInView>
 
-        <div className="flex flex-wrap justify-center gap-6">
+        <ul className="m-0 flex list-none flex-wrap justify-center gap-3 p-0 sm:gap-5">
           {members.map((member, i) => (
-            <AnimateInView
-              key={member.user.id}
-              delay={i * 0.1}
-              className="colaborator-item"
+            <li
+              key={member.id}
+              className="w-[calc((100%-1.5rem)/3)] sm:w-[calc((100%-3.75rem)/4)] lg:w-[calc((100%-6.25rem)/6)]"
             >
-              <div className="relative group colaborator-item">
-                <div className="absolute top-0 flex w-full justify-center">
-                  <div className="left-0 group-hover:h-[1px] animate-border-width rounded-full bg-gradient-to-r from-[rgba(17,17,17,0)] via-white to-[rgba(17,17,17,0)] transition-all duration-1000" />
-                </div>
-                <div className="flex h-full items-center justify-center rounded-md border border-transparent group-hover:border-solid group-hover:border-zinc-800/40">
-                  <article className="text-center p-6 group relative overflow-hidden">
-                    <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-gray-600 group-hover:bg-gradient-to-br from-green-400 to-neutral-800 p-1 transition-all ease-in">
-                      <div className="w-full h-full rounded-full bg-zinc-900 flex items-center justify-center">
-                        <Image
-                          src={getMemberAvatarUrl(member)}
-                          alt={`${member.user.username} avatar image`}
-                          width={64}
-                          height={64}
-                          className="rounded-full grayscale group-hover:grayscale-0 transition-all ease-in"
-                          draggable={false}
-                        />
-                      </div>
+              <AnimateInView delay={Math.min(i, 12) * 0.04} className="h-full">
+                <BorderGlow
+                  className="group h-full"
+                  backgroundColor="#0C0C0E"
+                  borderRadius={16}
+                  glowRadius={32}
+                  edgeSensitivity={20}
+                  glowColor="142 70 65"
+                  colors={['#4ADE80', '#c084fc', '#38bdf8']}
+                >
+                  <div className="flex flex-col items-center gap-3 p-3 text-center sm:gap-4 sm:p-5">
+                    <div className="aspect-square w-full overflow-hidden rounded-[20px] sm:rounded-[28px]">
+                      <MemberAvatar
+                        src={member.avatar}
+                        alt={`${member.name} avatar`}
+                        size={160}
+                        className="size-full object-cover grayscale transition duration-300 group-hover:grayscale-0"
+                      />
                     </div>
-                    <h3 className="text-lg font-semibold mb-1 inline-flex group-hover:animate-background-shine bg-[linear-gradient(110deg,#939393,45%,#1e293b,55%,#939393)] bg-[length:250%_100%] bg-clip-text text-transparent">
-                      {member.user.global_name || member.user.username}
+                    <h3
+                      className="m-0 w-full truncate text-sm font-bold sm:text-base text-zinc-200"
+                      title={member.name}
+                    >
+                      {member.name}
                     </h3>
-                  </article>
-                </div>
-              </div>
-            </AnimateInView>
+                  </div>
+                </BorderGlow>
+              </AnimateInView>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   )

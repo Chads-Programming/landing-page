@@ -1,44 +1,58 @@
+'use client'
+
 import Image from 'next/image'
-import { LinkButton } from '@/components/ui/link-button'
-import { RetroGrid } from '@/components/ui/retro-grid'
-import { TextAnimatedGradient } from '@/components/ui/text-animated'
+import { useRef } from 'react'
+import { HoldLinkButton } from '@/components/hold-link-button'
+import BlackHole from '@/components/ui/black-hole'
+import { DISCORD_INVITE_URL } from '@/consts'
 import { Discord } from '@/icons/discord'
 
 export const HeroSection = () => {
+  const logoRef = useRef<HTMLImageElement>(null)
+
   return (
-    <div className="relative flex w-full flex-col items-center justify-center overflow-hidden bg-background md:shadow-xl">
-      <div className="container w-full px-4 mx-auto relative z-20 flex flex-wrap md:flex-nowrap justify-center items-center">
-        <div className="flex flex-col items-center justify-center min-h-screen">
-          <Image
-            src="/chadprogramming.webp"
-            width={256}
-            height={256}
-            alt="community logo"
-            className="rounded-full self-center"
-            draggable={false}
-          />
-          <div className="relative py-8">
-            <h1 className="text-4xl md:text-6xl font-bold text-center tracking-tighter text-white mb-6 [text-shadow:_0_2px_10px_rgb(139_92_246_/_20%)] uppercase">
-              Chads <TextAnimatedGradient>Programming</TextAnimatedGradient>
-              <br />
-              <TextAnimatedGradient>Discord</TextAnimatedGradient> Community
-            </h1>
-            <p className="text-lg md:text-xl text-zinc-400 mb-8 max-w-2xl">
-              Join our 24/7 active community of passionate developers and tech
-              enthusiasts. Share knowledge, collaborate on projects, and grow
-              together.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <LinkButton url="https://discord.gg/FSKeeDhMNN">
-                <Discord className="w-6 h-6" /> Join Discord
-              </LinkButton>
-            </div>
+    <section className="relative flex min-h-svh items-center overflow-hidden bg-black">
+      <div className="absolute inset-0" aria-hidden="true">
+        <BlackHole anchorRef={logoRef} intensity={0.8} />
+        {/* Keeps the headline readable where the light crosses it. */}
+        <div className="absolute inset-0 bg-black/55 md:bg-transparent md:bg-linear-to-r md:from-black/90 md:via-black/70 md:via-45% md:to-transparent md:to-70%" />
+      </div>
+      <div className="relative mx-auto flex w-full max-w-300 flex-wrap items-center gap-16 px-6 py-24">
+        <div className="relative z-2 flex min-w-0 flex-[1_1_520px] flex-col gap-7">
+          <h1 className="m-0 text-[clamp(44px,6vw,76px)] leading-[0.98] font-bold tracking-[-3px] text-zinc-50 uppercase">
+            Chads <span className="text-grad">Programming</span>
+            <br />
+            <span className="text-grad">Discord</span> Community
+          </h1>
+          <p className="m-0 max-w-140 text-xl leading-relaxed text-zinc-400">
+            Join our 24/7 active community of passionate developers and tech
+            enthusiasts. Share knowledge, collaborate on projects, and grow
+            together.
+          </p>
+          <div className="flex flex-wrap items-center gap-3.5">
+            <HoldLinkButton
+              url={DISCORD_INVITE_URL}
+              size="lg"
+              icon={<Discord className="size-5 [&_path]:fill-current" />}
+              doneLabel="Opening Discord…"
+            >
+              Hold to join Discord
+            </HoldLinkButton>
           </div>
         </div>
+        <div className="relative flex flex-[1_1_360px] justify-center">
+          <Image
+            ref={logoRef}
+            src="/chadprogramming.webp"
+            width={400}
+            height={400}
+            priority
+            draggable={false}
+            alt="Chads Programming mascot: a bearded developer in a hoodie in front of green code rain"
+            className="relative z-1 aspect-square w-[min(100%,400px)] rounded-full object-cover"
+          />
+        </div>
       </div>
-      <div className="absolute w-full h-full">
-        <RetroGrid />
-      </div>
-    </div>
+    </section>
   )
 }
