@@ -86,7 +86,10 @@ float smokeBand(vec2 s, float t) {
   s = mat2(cs, -sn, sn, cs) * s;
 
   float y0 = 0.3 * sin(t * 0.21);
-  float flow = sign(s.y - y0 + 0.001);
+  // Opposite drift above and below the band, blended smoothly across the
+  // centre (a hard sign() switch leaves a visible seam).
+  float dy = s.y - y0;
+  float flow = dy / (abs(dy) + 0.6);
   float n = fbm(vec2(s.x * 0.35 - t * 0.25 * flow, (s.y - y0) * 1.2 + t * 0.05));
   float detail = fbm(vec2(s.x * 0.8 + t * 0.4, (s.y - y0) * 3.0 - t * 0.1));
 
@@ -136,8 +139,10 @@ void main() {
   color *= hole * shadow;
 
   // Thin photon ring, brighter where the light reaches it.
-  float ring = exp(-pow((r - 1.0) / 0.01, 2.0));
-  color += uCore * ring * uRing * (0.18 + 0.9 * tone);
+  // Wide and faint so it reads as a glow hugging the edge, not a hard line.
+  float ring = exp(-pow((r - 1.02) / 0.035, 2.0));
+  vec3 ringColor = mix(uEdge, uCore, tone);
+  color += ringColor * ring * uRing * (0.05 + 0.45 * tone);
 
   outColor = vec4(color, 1.0);
 }`
