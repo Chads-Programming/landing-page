@@ -5,12 +5,6 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --animate-border-width: border-width 3s infinite alternate;
-  --animate-background-shine: background-shine 2s linear infinite;
-  --animate-text-gradient: text-gradient 1.5s linear infinite;
-  --animate-orbit: orbit calc(var(--duration) * 1s) linear infinite;
-  --animate-grid: grid 30s linear infinite;
-
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
 
@@ -48,49 +42,6 @@
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);
   --radius-sm: calc(var(--radius) - 4px);
-
-  @keyframes grid {
-    0% {
-      transform: translateY(-50%);
-    }
-    100% {
-      transform: translateY(0);
-    }
-  }
-  @keyframes border-width {
-    from {
-      width: 10px;
-      opacity: 0;
-    }
-    to {
-      width: 100px;
-      opacity: 1;
-    }
-  }
-  @keyframes background-shine {
-    from {
-      background-position: 0 0;
-    }
-    to {
-      background-position: -200% 0;
-    }
-  }
-  @keyframes text-gradient {
-    to {
-      background-position: 200% center;
-    }
-  }
-  @keyframes orbit {
-    0% {
-      transform: rotate(calc(var(--angle) * 1deg))
-        translateY(calc(var(--radius) * 1px)) rotate(calc(var(--angle) * -1deg));
-    }
-    100% {
-      transform: rotate(calc(var(--angle) * 1deg + 360deg))
-        translateY(calc(var(--radius) * 1px))
-        rotate(calc((var(--angle) * -1deg) - 360deg));
-    }
-  }
 }
 
 /*
@@ -194,10 +145,6 @@
   }
 }
 
-.bg-primary-gradient {
-  @apply bg-linear-to-r from-green-600 via-green-400 to-green-600;
-}
-
 /* ---------- Hero / CTA (redesign) ---------- */
 .text-grad {
   background: linear-gradient(
@@ -226,4 +173,16 @@
   .text-grad {
     animation: none;
   }
+}
+
+/* Film-grain noise over the whole page (black + noise background) */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
 }

@@ -1,60 +1,112 @@
-'use server'
-
-import Link from 'next/link'
+import { ArrowUpRight, Star } from 'lucide-react'
+import type { CSSProperties } from 'react'
 import { AnimateInView } from '@/components/ui/animate-in-view'
-import { AnimatedHeading } from '@/components/ui/animated-heading'
 import { LangIcon } from '@/components/ui/lang-icon'
-import { SpotlightCard } from '@/components/ui/spotlight-card'
+import SpotlightCard from '@/components/ui/spotlight-card'
+import { GITHUB_ORG_URL } from '@/consts'
 import { getOrganizationRepositories } from '@/server/github/get-org-repository'
 
 const MIN_STARS = 3
 
+const CARD_SURFACE = { '--spotlight-card-surface': '#0C0C0E' } as CSSProperties
+
 export const ProjectsSection = async () => {
-  const projects = await getOrganizationRepositories()
-    .then((repos) =>
-      repos.filter(
-        (repo) => repo.stargazersCount >= MIN_STARS && !repo.archived,
-      ),
-    )
-    .then((repos) =>
-      repos.sort(
-        (aRepo, bRepo) => aRepo.stargazersCount - bRepo.stargazersCount,
-      ),
-    )
+  const projects = await getOrganizationRepositories().then((repos) =>
+    repos
+      .filter((repo) => repo.stargazersCount >= MIN_STARS && !repo.archived)
+      .sort((a, b) => b.stargazersCount - a.stargazersCount),
+  )
 
   return (
-    <section className="py-20 relative overflow-hidden bg-transparent">
-      <div className="absolute inset-0 bg-black" />
-      <div className="container px-4 mx-auto relative z-20">
-        <AnimatedHeading
-          title="Featured Projects"
-          subtitle="Check out some of the amazing projects built by our community members"
-        />
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <section className="relative bg-black">
+      <div className="mx-auto max-w-[1200px] px-6 py-24">
+        <AnimateInView>
+          <div className="mb-14 flex flex-wrap items-end justify-between gap-6">
+            <div className="flex max-w-[620px] flex-col gap-4">
+              <span className="font-mono text-sm text-green-400">
+                {'// featured projects'}
+              </span>
+              <h2 className="m-0 text-[clamp(32px,4.5vw,52px)] leading-[1.02] font-bold tracking-[-2px] text-zinc-50 uppercase">
+                Built by the <span className="text-grad">community</span>
+              </h2>
+              <p className="m-0 text-lg leading-relaxed text-zinc-400">
+                Open source, maintained by members. Pick one and send your first
+                PR.
+              </p>
+            </div>
+            <a
+              href={GITHUB_ORG_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-11 items-center gap-1.5 text-base text-zinc-300 transition-colors hover:text-zinc-50"
+            >
+              See all on GitHub
+              <ArrowUpRight className="size-4" aria-hidden="true" />
+            </a>
+          </div>
+        </AnimateInView>
+
+        <ul className="m-0 flex list-none flex-wrap justify-center gap-5 p-0">
           {projects.map((project, i) => (
-            <AnimateInView key={project.name} delay={i * 0.1}>
-              <Link key={project.name} href={project.htmlUrl} target="_blank">
-                <SpotlightCard>
-                  <h3 className="text-xl font-semibold text-white mb-2">
-                    {project.name}
-                  </h3>
-                  <p className="text-zinc-400 mb-4">{project.description}</p>
-                  <div className="text-sm text-zinc-500 inline-flex flex-wrap gap-2 items-center">
-                    {project.languages.map((lang) => (
-                      <div
-                        className="font-mono text-white text-xs py-1 px-2 rounded-lg bg-neutral-700/50 hover:bg-secondary border border-neutral-700 text-primary-content gap-2 inline-flex items-center font-medium"
-                        key={`${project.fullname}-${lang}`}
+            <li
+              key={project.fullname}
+              className="w-full md:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)]"
+            >
+              <AnimateInView delay={Math.min(i, 6) * 0.06} className="h-full">
+                <a
+                  href={project.htmlUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group block h-full rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-400"
+                >
+                  <SpotlightCard
+                    className="flex h-full flex-col gap-4 p-7"
+                    style={CARD_SURFACE}
+                    spotlightColor="#BBF7D0"
+                    intensity={0.12}
+                    borderGlow={0.7}
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <h3 className="m-0 font-mono text-[17px] font-semibold break-words text-zinc-50">
+                        {project.name}
+                      </h3>
+                      <span className="inline-flex shrink-0 items-center gap-1 font-mono text-xs text-zinc-400">
+                        <Star className="size-3.5" aria-hidden="true" />
+                        {project.stargazersCount}
+                        <span className="sr-only">stars</span>
+                      </span>
+                    </div>
+                    <div className="grow">
+                      <p
+                        className="m-0 line-clamp-4 text-base leading-relaxed text-zinc-400"
+                        title={project.description ?? undefined}
                       >
-                        <LangIcon lang={lang} />
-                        <span>{lang}</span>
-                      </div>
-                    ))}
-                  </div>
-                </SpotlightCard>
-              </Link>
-            </AnimateInView>
+                        {project.description}
+                      </p>
+                    </div>
+                    {project.languages.length > 0 && (
+                      <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+                        {project.languages.map((lang) => (
+                          <li
+                            key={lang}
+                            className="inline-flex items-center gap-1.5 rounded-md border border-zinc-800 bg-zinc-900 py-1 pr-2.5 pl-1.5 font-mono text-xs text-zinc-300 [&_svg]:size-4 [&_svg]:grayscale [&_svg]:brightness-125"
+                          >
+                            <LangIcon lang={lang} />
+                            {lang}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    <span className="inline-flex items-center gap-1.5 text-[15px] text-zinc-300 transition-colors group-hover:text-zinc-50">
+                      View on GitHub
+                      <ArrowUpRight className="size-4" aria-hidden="true" />
+                    </span>
+                  </SpotlightCard>
+                </a>
+              </AnimateInView>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   )

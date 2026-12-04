@@ -14,8 +14,8 @@ export default function DiscordLanding() {
       <ColaboratorsSection />
       <ProjectsSection />
       <TestimonialsSection />
-      <Sponsorsection />
       <CtaSection />
+      <Sponsorsection />
     </div>
   )
 }

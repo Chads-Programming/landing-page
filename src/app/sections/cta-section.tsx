@@ -1,8 +1,7 @@
 import { HoldLinkButton } from '@/components/hold-link-button'
 import SideRays from '@/components/ui/side-rays'
-import { DISCORD_INVITE_URL, YOUTUBE_URL } from '@/consts'
+import { DISCORD_INVITE_URL } from '@/consts'
 import { Discord } from '@/icons/discord'
-import { YouTube } from '@/icons/youtube'
 
 export const CtaSection = () => {
   return (
@@ -26,7 +25,7 @@ export const CtaSection = () => {
           Say hi in #general, pick a project, and grow with developers who've
           got your back.
         </p>
-        <div className="relative z-[2] flex flex-wrap justify-center gap-3.5">
+        <div className="relative z-[2] flex justify-center">
           <HoldLinkButton
             url={DISCORD_INVITE_URL}
             size="lg"
@@ -34,15 +33,6 @@ export const CtaSection = () => {
             doneLabel="Opening Discord…"
           >
             Hold to join Discord
-          </HoldLinkButton>
-          <HoldLinkButton
-            url={YOUTUBE_URL}
-            variant="youtube"
-            size="lg"
-            icon={<YouTube className="size-5" />}
-            doneLabel="Opening YouTube…"
-          >
-            Hold to watch on YouTube
           </HoldLinkButton>
         </div>
       </div>
