@@ -40,7 +40,10 @@ export const HeroSection = () => {
             </HoldLinkButton>
           </div>
         </div>
-        <div className="relative flex flex-[1_1_360px] justify-center">
+        <div
+          className="relative flex flex-[1_1_360px] justify-center"
+          data-speed="0.85"
+        >
           <Image
             src="/chadprogramming.webp"
             width={400}

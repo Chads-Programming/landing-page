@@ -1,3 +1,4 @@
+import { SmoothScroll } from '@/components/smooth-scroll'
 import { ColaboratorsSection } from './sections/colaborators-section'
 import { CommunitySection } from './sections/commutity-section'
 import { CtaSection } from './sections/cta-section'
@@ -8,14 +9,16 @@ import { TestimonialsSection } from './sections/testimonials-section'
 
 export default function DiscordLanding() {
   return (
-    <div className="min-h-screen bg-black">
-      <HeroSection />
-      <CommunitySection />
-      <ColaboratorsSection />
-      <ProjectsSection />
-      <TestimonialsSection />
-      <CtaSection />
-      <Sponsorsection />
-    </div>
+    <SmoothScroll>
+      <div className="min-h-screen bg-black">
+        <HeroSection />
+        <CommunitySection />
+        <ColaboratorsSection />
+        <ProjectsSection />
+        <TestimonialsSection />
+        <CtaSection />
+        <Sponsorsection />
+      </div>
+    </SmoothScroll>
   )
 }
