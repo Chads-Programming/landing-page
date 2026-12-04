@@ -203,3 +203,35 @@
 .bg-primary-gradient {
   @apply bg-linear-to-r from-green-600 via-green-400 to-green-600;
 }
+
+/* ---------- Hero / CTA (redesign) ---------- */
+.text-grad {
+  background: linear-gradient(
+    90deg,
+    #16a34a,
+    #4ade80,
+    #bbf7d0,
+    #4ade80,
+    #16a34a
+  );
+  background-size: 300% 100%;
+  background-clip: text;
+  color: transparent;
+  animation: gradmove 6s linear infinite;
+}
+@keyframes gradmove {
+  to {
+    background-position: 300% 0;
+  }
+}
+
+.logo-ring {
+  box-shadow:
+    0 0 0 1px rgba(74, 222, 128, 0.35),
+    0 0 80px rgba(22, 163, 74, 0.35);
+}
+@media (prefers-reduced-motion: reduce) {
+  .text-grad {
+    animation: none;
+  }
+}

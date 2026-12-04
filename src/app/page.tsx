@@ -1,5 +1,6 @@
 import { ColaboratorsSection } from './sections/colaborators-section'
 import { CommunitySection } from './sections/commutity-section'
+import { CtaSection } from './sections/cta-section'
 import { HeroSection } from './sections/hero-section'
 import { ProjectsSection } from './sections/projects-section'
 import { Sponsorsection } from './sections/sponsor-section'
@@ -14,6 +15,7 @@ export default function DiscordLanding() {
       <ProjectsSection />
       <TestimonialsSection />
       <Sponsorsection />
+      <CtaSection />
     </div>
   )
 }
