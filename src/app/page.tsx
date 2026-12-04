@@ -7,7 +7,7 @@ import { TestimonialsSection } from './sections/testimonials-section'
 
 export default function DiscordLanding() {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-black via-[#0A0B1E] to-black">
+    <div className="min-h-screen bg-linear-to-b from-black via-[#0A0B1E] to-black">
       <HeroSection />
       <CommunitySection />
       <ColaboratorsSection />

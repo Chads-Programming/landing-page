@@ -14,7 +14,7 @@ export const CommunitySection = () => {
             <div className="flex flex-col gap-2 justify-center lg:justify-start w-full lg:w-auto">
               <AnimateInView>
                 <div className="text-center mb-12">
-                  <h2 className="text-3xl md:text-4xl font-bold tracking-tighter text-white mb-4 [text-shadow:_0_2px_10px_rgb(139_92_246_/_20%)]">
+                  <h2 className="text-3xl md:text-4xl font-bold tracking-tighter text-white mb-4 [text-shadow:0_2px_10px_rgb(139_92_246/20%)]">
                     Backed by a Thriving Community
                   </h2>
                   <p className="text-zinc-400 md:max-w-2xl mx-auto">

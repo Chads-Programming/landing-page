@@ -13,7 +13,7 @@ export const MembersMosaic = async () => {
   )
 
   return (
-    <div className="[&>*]:w-[700px] [&>*]:h-[700px]">
+    <div className="*:w-[700px] *:h-[700px]">
       <IconCloud images={members.map(getMemberAvatarUrl)} />
     </div>
   )

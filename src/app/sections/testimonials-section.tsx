@@ -23,8 +23,8 @@ export const TestimonialsSection = async () => {
             <AnimateInView key={testimonial.author} delay={i * 0.1}>
               <SpotlightCard>
                 <div className="flex items-start gap-4 mb-4">
-                  <div className="relative flex-shrink-0">
-                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-green-400 to-neutral-800 p-[2px]">
+                  <div className="relative shrink-0">
+                    <div className="w-12 h-12 rounded-full bg-linear-to-br from-green-400 to-neutral-800 p-[2px]">
                       <div className="w-full h-full rounded-full overflow-hidden">
                         <Image
                           src={testimonial.image || '/placeholder.svg'}

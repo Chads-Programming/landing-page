@@ -18,7 +18,7 @@ export const HeroSection = () => {
             draggable={false}
           />
           <div className="relative py-8">
-            <h1 className="text-4xl md:text-6xl font-bold text-center tracking-tighter text-white mb-6 [text-shadow:_0_2px_10px_rgb(139_92_246_/_20%)] uppercase">
+            <h1 className="text-4xl md:text-6xl font-bold text-center tracking-tighter text-white mb-6 [text-shadow:0_2px_10px_rgb(139_92_246/20%)] uppercase">
               Chads <TextAnimatedGradient>Programming</TextAnimatedGradient>
               <br />
               <TextAnimatedGradient>Discord</TextAnimatedGradient> Community
