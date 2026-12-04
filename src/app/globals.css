@@ -226,9 +226,7 @@
 }
 
 .logo-ring {
-  box-shadow:
-    0 0 0 1px rgba(74, 222, 128, 0.35),
-    0 0 80px rgba(22, 163, 74, 0.35);
+  box-shadow: 0 0 80px rgba(22, 163, 74, 0.35);
 }
 @media (prefers-reduced-motion: reduce) {
   .text-grad {

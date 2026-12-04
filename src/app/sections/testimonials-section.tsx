@@ -9,7 +9,7 @@ import testimonials from '@/testimonials'
 export const TestimonialsSection = async () => {
   return (
     <section className="py-20 relative overflow-hidden">
-      <div className="absolute inset-0 bg-background" />
+      <div className="absolute inset-0 bg-black" />
       <div className="container px-4 mx-auto relative z-20">
         <AnimateInView>
           <SectionHeading

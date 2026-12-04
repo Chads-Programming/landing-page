@@ -6,8 +6,8 @@ import sponsors from '@/sponsors'
 
 export const Sponsorsection = () => {
   return (
-    <section className="py-20 relative border-t border-zinc-800">
-      <div className="absolute inset-0 bg-background" />
+    <section className="py-20 relative">
+      <div className="absolute inset-0 bg-black" />
       <div className="container px-4 mx-auto relative z-20">
         <AnimateInView>
           <SectionHeading
