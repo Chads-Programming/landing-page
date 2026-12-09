@@ -19,7 +19,7 @@ export const CtaSection = () => {
         <h2 className="relative z-[2] m-0 text-[clamp(36px,5vw,60px)] leading-[1.02] font-bold tracking-[-2.5px] text-zinc-50 uppercase">
           Your next commit
           <br />
-          <span className="text-grad">starts here</span>
+          starts here
         </h2>
         <p className="relative z-[2] m-0 max-w-[520px] text-lg leading-relaxed text-zinc-300">
           Say hi in #general, pick a project, and grow with developers who've

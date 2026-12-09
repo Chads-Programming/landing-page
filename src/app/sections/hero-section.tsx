@@ -20,14 +20,15 @@ export const HeroSection = () => {
       <div className="relative mx-auto flex w-full max-w-300 flex-wrap items-center gap-16 px-6 py-24">
         <div className="relative z-2 flex min-w-0 flex-[1_1_520px] flex-col gap-7">
           <h1 className="m-0 text-[clamp(44px,6vw,76px)] leading-[0.98] font-bold tracking-[-3px] text-zinc-50 uppercase">
-            Chads <span className="text-grad">Programming</span>
+            Chads Programming
             <br />
-            <span className="text-grad">Discord</span> Community
+            Discord Community
           </h1>
           <p className="m-0 max-w-140 text-xl leading-relaxed text-zinc-400">
-            Join our 24/7 active community of passionate developers and tech
-            enthusiasts. Share knowledge, collaborate on projects, and grow
-            together.
+            A Discord server for developers chasing their first job or their
+            next project. Stuck on a bug at 2 a.m.? Post it in #general:
+            someone's online 24/7. Then build open-source projects with other
+            members and prep for interviews with people who already got hired.
           </p>
           <div className="flex flex-wrap items-center gap-3.5">
             <HoldLinkButton

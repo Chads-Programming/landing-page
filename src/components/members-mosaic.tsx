@@ -24,7 +24,7 @@ export const MembersMosaic = async () => {
         tileWidth={125}
         tileHeight={125}
         gap={16}
-        radius={28}
+        radius={8}
         speed={32}
         pauseOnHover
         overlayColor="#000000"
