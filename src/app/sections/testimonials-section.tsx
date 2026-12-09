@@ -1,4 +1,3 @@
-import { BriefcaseBusiness, Quote } from 'lucide-react'
 import Image from 'next/image'
 import { AnimateInView } from '@/components/ui/animate-in-view'
 import { cn } from '@/lib/utils'
@@ -24,10 +23,7 @@ const Avatar = ({
 )
 
 const FirstJobBadge = () => (
-  <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-800 bg-zinc-900 px-2.5 py-1 text-xs font-bold text-zinc-300">
-    <BriefcaseBusiness className="size-3.5 text-green-400" aria-hidden="true" />
-    First dev job
-  </span>
+  <span className="font-mono text-xs text-green-400">{'// first dev job'}</span>
 )
 
 const PostCard = ({
@@ -39,7 +35,7 @@ const PostCard = ({
 }) => (
   <figure
     className={cn(
-      'm-0 flex h-full flex-col gap-5 rounded-2xl border border-zinc-800 bg-[#0C0C0E] p-6',
+      'm-0 flex h-full flex-col gap-5 border-t border-zinc-800 pt-6',
       className,
     )}
   >
@@ -71,26 +67,24 @@ export const TestimonialsSection = () => {
   return (
     <section className="relative bg-black">
       <div className="mx-auto max-w-[1200px] px-6 py-24">
-        <AnimateInView>
-          <div className="mb-14 flex max-w-[640px] flex-col gap-4">
-            <span className="font-mono text-sm text-green-400">
-              {'// testimonials'}
-            </span>
-            <h2 className="m-0 text-[clamp(32px,4.5vw,52px)] leading-[1.02] font-bold tracking-[-2px] text-zinc-50 uppercase">
-              From member to <span className="text-grad">first dev job</span>
-            </h2>
-          </div>
-        </AnimateInView>
+        <div className="mb-14 flex max-w-[640px] flex-col gap-4">
+          <span className="font-mono text-sm text-green-400">
+            {'// testimonials'}
+          </span>
+          <h2 className="m-0 text-[clamp(32px,4.5vw,52px)] leading-[1.02] font-bold tracking-[-2px] text-zinc-50 uppercase">
+            From member to first dev job
+          </h2>
+        </div>
 
         <div className="grid gap-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <AnimateInView className="h-full">
             <figure className="m-0 flex h-full flex-col justify-between gap-10 rounded-3xl border border-zinc-800 bg-[#0C0C0E] p-8 sm:p-12">
-              <Quote
-                className="size-9 text-green-400"
-                fill="currentColor"
-                strokeWidth={0}
+              <span
+                className="block h-9 text-[72px] leading-none font-bold text-green-400"
                 aria-hidden="true"
-              />
+              >
+                “
+              </span>
               <blockquote className="m-0 text-[clamp(26px,3vw,36px)] leading-[1.2] font-bold tracking-[-1px] text-zinc-50">
                 “{featured.text}”
               </blockquote>
@@ -111,19 +105,18 @@ export const TestimonialsSection = () => {
             </figure>
           </AnimateInView>
 
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2">
             {posts.map((testimonial, i) => {
               // An odd last card spans both columns so the grid stays symmetric.
               const isLoneLast =
                 i === posts.length - 1 && posts.length % 2 === 1
               return (
-                <AnimateInView
+                <div
                   key={testimonial.author}
-                  delay={Math.min(i, 5) * 0.06}
                   className={cn('h-full', isLoneLast && 'sm:col-span-2')}
                 >
                   <PostCard testimonial={testimonial} />
-                </AnimateInView>
+                </div>
               )
             })}
           </div>

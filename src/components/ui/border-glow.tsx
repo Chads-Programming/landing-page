@@ -147,7 +147,11 @@ const BorderGlow: React.FC<BorderGlowProps> = ({
   glowIntensity = 1.0,
   coneSpread = 25,
   animated = false,
-  colors = ['#c084fc', '#f472b6', '#38bdf8'],
+  colors = [
+    'hsl(var(--chart-1))',
+    'hsl(var(--chart-2))',
+    'hsl(var(--chart-4))',
+  ],
   fillOpacity = 0.5,
 }) => {
   const cardRef = useRef<HTMLDivElement>(null)

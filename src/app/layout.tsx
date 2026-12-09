@@ -15,12 +15,12 @@ const atkinson = localFont({
       style: 'normal',
     },
   ],
+  variable: '--font-atkinson',
 })
 
 const title = 'Chads programming'
-const description = `Join our 24/7 active community of passionate developers and tech
-              enthusiasts. Share knowledge, collaborate on projects, and grow
-              together.`
+const description =
+  'A 24/7 Discord server for developers: get unstuck on bugs, build open-source projects with other members, and prep for your first dev job.'
 
 export const metadata: Metadata = {
   title,
@@ -53,7 +53,7 @@ export default function RootLayout({
           sizes="32x32"
         />
       </head>
-      <body className={`font-sans ${atkinson.className} antialiased bg-black`}>
+      <body className={`font-sans ${atkinson.variable} antialiased bg-black`}>
         {children}
       </body>
     </html>

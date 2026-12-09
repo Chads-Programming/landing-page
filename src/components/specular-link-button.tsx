@@ -13,7 +13,7 @@ export const SpecularLinkButton = ({ url, ...props }: Props) => {
   return (
     <SpecularButton
       size="md"
-      radius={12}
+      radius={6}
       tint="#0A0A0A"
       tintOpacity={1}
       baseColor="#3F3F46"

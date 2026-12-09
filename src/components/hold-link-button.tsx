@@ -32,7 +32,7 @@ export const HoldLinkButton = ({
   url,
   variant = 'discord',
   holdTime = 900,
-  radius = 12,
+  radius = 6,
   ...props
 }: Props) => {
   return (
